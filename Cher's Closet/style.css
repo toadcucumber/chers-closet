@@ -1,0 +1,236 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  padding: 12px 16px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #2b1822;
+  background-color: #f8e7ef;
+  background-image: url("0973f245b930010816e7251a4856f9b3.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#closed-screen {
+  width: 100%;
+  max-width: 520px;
+  padding: 20px;
+  text-align: center;
+}
+
+.closet-title {
+  margin: 0 0 12px;
+  font-size: 2.2rem;
+  color: #9e2759;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+}
+
+.closet-sticker-btn {
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatCloset 3s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+.closet-sticker-btn:hover {
+  transform: scale(1.07);
+}
+
+.closet-sticker-img {
+  width: 200px;
+  max-width: 60vw;
+  max-height: 55vh;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(70, 26, 48, 0.25));
+}
+
+.tap-hint {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #452032;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+}
+
+/* Single clean frosted-cream container box around the entire open closet */
+#open-screen {
+  width: 100%;
+  max-width: 520px;
+  max-height: 96vh;
+  padding: 14px 20px 16px;
+  text-align: center;
+  background: rgba(255, 250, 252, 0.84);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  box-shadow: 0 16px 38px rgba(78, 34, 56, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#open-screen[hidden] {
+  display: none;
+}
+
+.builder-title {
+  margin: 0 0 6px;
+  font-size: 1.55rem;
+  color: #9e2759;
+}
+
+.category-row {
+  display: grid;
+  grid-template-columns: 42px 210px 42px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-items: center;
+  column-gap: 14px;
+  row-gap: 2px;
+  margin: 4px 0;
+}
+
+.category-label {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #9e2759;
+}
+
+#prev-top,
+#prev-bottom,
+#prev-shoes {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.outfit-card {
+  grid-column: 2;
+  grid-row: 2;
+  width: 210px;
+  min-height: 142px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#next-top,
+#next-bottom,
+#next-shoes {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* Bigger, uniform box size for every clothing image with zero tint/blend filter */
+.item-img {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 5px 10px rgba(45, 18, 32, 0.18));
+}
+
+.item-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2b1822;
+}
+
+.arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #e28fb3;
+  background: #ffe6f0;
+  color: #551f37;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.arrow-btn:hover {
+  background: #ffd0e4;
+  transform: scale(1.06);
+}
+
+.merge-btn {
+  margin-top: 8px;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #e95b97;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(201, 63, 121, 0.28);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.merge-btn:hover {
+  background: #d84784;
+  transform: translateY(-1px);
+}
+
+.result-text {
+  margin: 8px auto 0;
+  max-width: 460px;
+  min-height: 22px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #391526;
+}
+
+@keyframes floatCloset {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-height: 740px) {
+  .item-img {
+    width: 102px;
+    height: 102px;
+  }
+
+  .outfit-card {
+    min-height: 120px;
+  }
+
+  .builder-title {
+    font-size: 1.35rem;
+    margin-bottom: 2px;
+  }
+}
